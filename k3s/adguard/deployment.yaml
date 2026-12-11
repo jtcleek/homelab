@@ -17,7 +17,7 @@ spec:
         fsGroup: 1000
       containers:
       - name: adguard-home
-        image: adguard/adguardhome:v0.107.71@sha256:92929135ced2554aaf94706f766a98ad348f211df61b0704e2db7e8498cc00b7
+        image: adguard/adguardhome:v1.0.2@sha256:bf07bd1fcdc47c4b5878897442d77ff8ed103de9cbe65c6b1d868829bf86d152
         ports:
         - containerPort: 53
           name: dns-udp
