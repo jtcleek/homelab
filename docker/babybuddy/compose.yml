@@ -1,6 +1,6 @@
 services:
   babybuddy:
-    image: lscr.io/linuxserver/babybuddy:2.11.0@sha256:89f3703442eb2767ef5486e2b7a00c9ef7c1ee90ec7626030cacdb0ef647ff36
+    image: lscr.io/linuxserver/babybuddy:2.11.0@sha256:0797c5d21e353813c3dbfad0c26ac9ceac38684b5c4e35e732205fb20b7f3418
     container_name: babybuddy
     ports:
       - "127.0.0.1:8000:8000"
