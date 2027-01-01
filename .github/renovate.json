@@ -15,8 +15,7 @@
   "pruneStaleBranches": true,
   "kubernetes": {
     "managerFilePatterns": [
-      "k3s/**/*.yaml",
-      "k3s/**/*.yml"
+      "/k3s/.+\\.ya?ml$/"
     ]
   },
   "packageRules": [
