@@ -1,9 +1,10 @@
 services:
   dozzle:
     container_name: dozzle
+    restart: unless-stopped
     image: docker.io/amir20/dozzle:v11.6.7@sha256:2bfe2e4a8616969a5a6e640a9c56919b11ac10257537d05ce4d250fede45a4b9
     volumes:
-      - ./certs:/certs
+      - ./certs:/certs:ro
       - data:/data
       - /run/user/1000/docker.sock:/var/run/docker.sock:ro
     ports:
