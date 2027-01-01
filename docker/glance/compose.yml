@@ -4,8 +4,8 @@ services:
     image: docker.io/glanceapp/glance:v0.8.9@sha256:fc61df09f3fcd996df2a860687af6103556bcf88477c9b6a58b2754ef295a24a
     restart: unless-stopped
     volumes:
-      - ./config:/app/config
-      - ./assets:/app/assets
+      - ./config:/app/config:ro
+      - ./assets:/app/assets:ro
     ports:
       - 127.0.0.1:8080:8080
     env_file:
