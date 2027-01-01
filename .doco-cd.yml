@@ -1,9 +1,15 @@
 ---
 name: glance
 working_dir: docker/glance
+webhook_filter: '^refs/heads/main$'
+reference: main
 ---
 name: dozzle
 working_dir: docker/dozzle
+webhook_filter: '^refs/heads/main$'
+reference: main
 ---
 name: babybuddy
 working_dir: docker/babybuddy
+webhook_filter: '^refs/heads/main$'
+reference: main
