@@ -1,12 +1,19 @@
-# Local environment files and decrypted copies
-.env
-.env.*
+# Local environment files, overrides and backup copies
 *.env
-!*.enc.env
-!.env.example
+*.env.*
+*.env~
 !*.env.example
 
-# Local TLS material
+# TLS keys, certificates and bundles
 *.key
+*.key.*
+*.key~
 *.pem
+*.pem.*
+*.pem~
+*.p12
+*.pfx
+
+# Allow SOPS filenames, but not backups or decrypted suffixes
+!*.enc.env
 !*.enc.pem
