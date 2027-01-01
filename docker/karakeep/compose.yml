@@ -9,14 +9,12 @@ services:
     env_file:
       - secrets.enc.env
   chrome:
-    image: gcr.io/zenika-hub/alpine-chrome:124@sha256:1a0046448e0bb6c275c88f86e01faf0de62b02ec8572901256ada0a8c08be23f
+    image: ghcr.io/karakeep-app/karakeep-chrome:release@sha256:5c6a96e0e37081912d11e5b1d3ba5be0b12be3e4d869604b54f0a1b24b75d91d
     restart: unless-stopped
+    init: true
     command:
-      - --no-sandbox
       - --disable-gpu
       - --disable-dev-shm-usage
-      - --remote-debugging-address=0.0.0.0
-      - --remote-debugging-port=9222
       - --hide-scrollbars
   meilisearch:
     image: docker.io/getmeili/meilisearch:v1.59.0@sha256:159db8c7967f7443f7f4b73fe0382e31cbdc27727641d9867d246c71685ad0e5
