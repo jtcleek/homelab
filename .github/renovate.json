@@ -20,21 +20,17 @@
   },
   "packageRules": [
     {
-      "description": "Automerge non-major, non-minor updates",
+      "description": "Automerge patch, pin and digest updates only for Compose files checked by Docker CI",
       "matchManagers": [
         "docker-compose"
       ],
+      "matchFileNames": ["docker/*/compose.yml"],
       "matchUpdateTypes": [
         "patch",
         "pin",
         "digest"
       ],
       "automerge": true
-    },
-    {
-      "description": "Custom regex versioning for speedtest-tracker",
-      "matchPackageNames": ["lscr.io/linuxserver/speedtest-tracker"],
-      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<revision>\\d+)$"
     },
     {
       "description": "Ignore dependencies in immich stack",
