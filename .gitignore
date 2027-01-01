@@ -1,0 +1,12 @@
+# Local environment files and decrypted copies
+.env
+.env.*
+*.env
+!*.enc.env
+!.env.example
+!*.env.example
+
+# Local TLS material
+*.key
+*.pem
+!*.enc.pem
