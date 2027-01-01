@@ -12,11 +12,18 @@ services:
       ATUIN_DB_URI: postgres://${ATUIN_DB_USERNAME}:${ATUIN_DB_PASSWORD}@db/${ATUIN_DB_NAME}
       RUST_LOG: info,atuin_server=debug
     depends_on:
-      - db
+      db:
+        condition: service_healthy
   db:
     container_name: atuin-database
     image: postgres:18@sha256:69e8582b781cb44fa4557b98ed586fe68361e320d9b12f9707494335634f4f3d
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
     volumes: # Don't remove permanent storage for index database files!
       - database:/var/lib/postgresql/
     environment:
