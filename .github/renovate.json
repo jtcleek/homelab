@@ -25,7 +25,7 @@
       "matchManagers": [
         "docker-compose"
       ],
-      "matchFileNames": ["docker/*/compose*.yml"],
+      "matchFileNames": ["docker/*/compose.yml"],
       "matchUpdateTypes": [
         "patch",
         "pin",
